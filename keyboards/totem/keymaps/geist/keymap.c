@@ -76,7 +76,7 @@ enum custom_keycodes {
 // └─────────────────────────────────────────────────┘
 
 const uint16_t PROGMEM esc_combo[] = {KC_TAB, KC_Q, COMBO_END};
-combo_t key_combos[COMBO_COUNT] = {
+combo_t key_combos[] = {
     COMBO(esc_combo, KC_ESC)
 };
 
@@ -88,9 +88,8 @@ combo_t key_combos[COMBO_COUNT] = {
 const key_override_t sve_key_override = ko_make_basic(MOD_MASK_GUI, KC_S, C(KC_S));
 
 // This globally defines all key overrides to be used ├───────────┐
-const key_override_t **key_overrides = (const key_override_t *[]){
+const key_override_t *key_overrides[] = {
   &sve_key_override,
-  NULL // Null terminate the array of overrides!
 };
 
 
@@ -259,7 +258,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 else {
                   keymap_config.swap_lctl_lgui = false; // ─── WIN
                 }
-            eeconfig_update_keymap(keymap_config.raw);
+            eeconfig_update_keymap(&keymap_config);
             clear_keyboard();  // ──── clear to prevent stuck keys    
             return false;
           }
