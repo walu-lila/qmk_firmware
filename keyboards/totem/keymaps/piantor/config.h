@@ -3,8 +3,8 @@
 
 #pragma once
 
-// USB goes into the left half
-#define MASTER_LEFT
+// USB goes into the right half
+#define MASTER_RIGHT
 
 // Same as the Vial setting on the Piantor
 #define TAPPING_TERM 300
